@@ -1,0 +1,13 @@
+# Configure GitHub Linguist so Rust is reported as the primary language
+*.rs linguist-detectable=true
+
+# Exclude compiled/generated CSS and non-Rust assets/config from language stats
+styles/app.css linguist-generated=true
+styles/** linguist-detectable=false
+src/data/** linguist-detectable=false
+src/assets/** linguist-detectable=false
+*.html linguist-detectable=false
+*.js linguist-detectable=false
+*.json linguist-detectable=false
+*.svg linguist-detectable=false
+*.lock linguist-detectable=false
