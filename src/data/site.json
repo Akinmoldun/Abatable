@@ -1,0 +1,313 @@
+{
+"title": "Environmental asset procurement and intelligence | Abatable",
+"nav": {
+"logo_dark": "/assets/images/logo-abatable-dark.svg",
+"logo_light": "/assets/images/logo-abatable-light.svg",
+"home_href": "/",
+"links": [
+{
+"label": "Platform",
+"href": "/platform"
+},
+{
+"label": "Solutions",
+"panel": "solutions"
+},
+{
+"label": "Resources",
+"panel": "resources"
+},
+{
+"label": "About",
+"href": "/about-us"
+}
+],
+"actions": {
+"sign_in": {
+"label": "Sign in",
+"href": "https://login.abatable.com/u/login"
+},
+"talk_to_us": {
+"label": "Talk to us",
+"href": "https://abatable.com/contact-us"
+}
+},
+"solutions": {
+"columns": [
+{
+"title": "by use case",
+"items": [
+{
+"title": "Run an RFP",
+"description": "Undertake structured procurement",
+"href": "/procurement",
+"icon": "/assets/icons/nav/share.svg"
+},
+{
+"title": "Build your strategy",
+"description": "Tap into our expertise",
+"href": "/advisory",
+"icon": "/assets/icons/nav/strategy.svg"
+},
+{
+"title": "Conduct due diligence",
+"description": "Understand risks",
+"href": "/due-diligence",
+"icon": "/assets/icons/nav/magnifying-glass.svg"
+},
+{
+"title": "Get market intelligence",
+"description": "Keep up to speed",
+"href": "/intelligence",
+"icon": "/assets/icons/nav/chip.svg"
+},
+{
+"title": "Access demand",
+"description": "Sell environmental assets",
+"href": "/access-demand",
+"icon": "/assets/icons/nav/shopping-bag.svg"
+}
+]
+},
+{
+"title": "by market",
+"items": [
+{
+"title": "Voluntary carbon market",
+"description": "Buy carbon credits",
+"href": "/voluntary",
+"icon": "/assets/icons/nav/feather.svg"
+},
+{
+"title": "CORSIA",
+"description": "Navigate and comply",
+"href": "/corsia",
+"icon": "/assets/icons/nav/corsia.svg"
+}
+]
+},
+{
+"title": "by organisation",
+"items": [
+{
+"title": "Buyers",
+"description": "Procure environmental assets",
+"href": "/buyers",
+"icon": "/assets/icons/nav/case.svg"
+},
+{
+"title": "Investors",
+"description": "Locate opportunities in the market",
+"href": "/investors",
+"icon": "/assets/icons/nav/dollar.svg"
+},
+{
+"title": "Developers",
+"description": "Access guaranteed demand",
+"href": "/developers",
+"icon": "/assets/icons/nav/trello.svg"
+}
+]
+}
+]
+},
+"resources": {
+"columns": [
+{
+"title": "resources",
+"items": [
+{
+"title": "Reports",
+"description": "In-depth analysis",
+"href": "https://abatable.com/resources/reports",
+"icon": "/assets/icons/nav/book.svg"
+},
+{
+"title": "Blog",
+"description": "Latest news and updates",
+"href": "https://abatable.com/resources/blog",
+"icon": "/assets/icons/nav/doc.svg"
+},
+{
+"title": "Webinars & events",
+"description": "Tune in",
+"href": "https://abatable.com/resources/webinars-events",
+"icon": "/assets/icons/nav/video.svg"
+},
+{
+"title": "Newsletter",
+"description": "Sign up",
+"href": "https://abatable.com/newsletter-signup",
+"icon": "/assets/icons/nav/mail.svg"
+}
+]
+},
+{
+"title": "success stories",
+"items": [
+{
+"title": "Customer stories",
+"description": "How we can help",
+"href": "https://abatable.com/resources/case-studies",
+"icon": "/assets/icons/nav/users.svg"
+}
+]
+}
+],
+"featured": {
+"eyebrow": "featured",
+"title": "Buyer signals: How corporate carbon credit buying has changed since 2019",
+"meta": "Interactive report · October 2026",
+"image": "/assets/images/nav/buyer-signals.webp",
+"image_alt": "Buyer signals report cover",
+"href": "https://abatable.com/reports/buyer-signals-how-corporate-carbon-credit-buying-is-changing"
+}
+}
+},
+"footer": {
+"statement": "The operating system for environmental markets",
+"contact": {
+"label": "Contact us",
+"href": "https://abatable.com/contact-us"
+},
+"groups": [
+{
+"title": "by use case",
+"links": [
+{
+"label": "Run an RFP",
+"href": "https://abatable.com/procurement"
+},
+{
+"label": "Build your strategy",
+"href": "https://abatable.com/advisory"
+},
+{
+"label": "Conduct due diligence",
+"href": "https://abatable.com/due-diligence"
+},
+{
+"label": "Get market intelligence",
+"href": "https://abatable.com/intelligence"
+},
+{
+"label": "Access demand",
+"href": "https://abatable.com/access-demand"
+}
+]
+},
+{
+"title": "by market",
+"links": [
+{
+"label": "Voluntary carbon market",
+"href": "https://abatable.com/voluntary"
+},
+{
+"label": "CORSIA",
+"href": "https://abatable.com/corsia"
+}
+]
+},
+{
+"title": "by organisation",
+"links": [
+{
+"label": "Buyers",
+"href": "https://abatable.com/buyers"
+},
+{
+"label": "Investors",
+"href": "https://abatable.com/investors"
+},
+{
+"label": "Developers",
+"href": "https://abatable.com/developers"
+}
+]
+},
+{
+"title": "Abatable",
+"links": [
+{
+"label": "Platform",
+"href": "https://abatable.com/platform"
+},
+{
+"label": "About",
+"href": "https://abatable.com/about-us"
+}
+]
+},
+{
+"title": "resources",
+"links": [
+{
+"label": "Reports",
+"href": "https://abatable.com/resources/reports"
+},
+{
+"label": "Events & webinars",
+"href": "https://abatable.com/resources/webinars-events"
+},
+{
+"label": "Blog",
+"href": "https://abatable.com/resources/blog"
+},
+{
+"label": "Case studies",
+"href": "https://abatable.com/resources/case-studies"
+},
+{
+"label": "Newsletter",
+"href": "https://abatable.com/newsletter-signup"
+}
+]
+},
+{
+"title": "connect",
+"links": [
+{
+"label": "LinkedIn",
+"href": "https://www.linkedin.com/company/abatable/"
+},
+{
+"label": "YouTube",
+"href": "https://www.youtube.com/@abatable"
+}
+]
+}
+],
+"copyright": "Zero Imprint Ltd. All rights reserved.",
+"legal_links": [
+{
+"label": "Privacy",
+"href": "https://abatable.com/privacy-policy"
+},
+{
+"label": "Terms",
+"href": "https://abatable.com/terms-and-conditions"
+},
+{
+"label": "Our emissions",
+"href": "#"
+},
+{
+"label": "By Suero Studio",
+"href": "https://www.ethansuero.com/"
+}
+],
+"badges": [
+{
+"image": "/assets/images/badges/vcmr25.png",
+"alt": "Environmental finance logo. Voluntary carbon market rankings 2025 winner. Best market innovation",
+"class": "large"
+},
+{
+"image": "/assets/images/badges/b-corp.avif",
+"alt": "B Corp Certification Badge",
+"class": "small"
+}
+]
+}
+}

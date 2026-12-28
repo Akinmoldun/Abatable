@@ -1,0 +1,183 @@
+{
+  "hero": {
+    "heading_lines": ["The operating system", "for environmental", "markets"],
+    "side_lines": [
+      "Structured procurement,",
+      "independent advisory and",
+      "real-time intelligence for",
+      "ambitious organisations"
+    ],
+    "dots": [
+      { "label": "Structured procurement", "target": "structured" },
+      { "label": "Independent advisory", "target": "independent" },
+      { "label": "Real-time intelligence", "target": "real-time" }
+    ]
+  },
+  "trusted": {
+    "heading": "Trusted by leading organisations",
+    "partners": [
+      { "name": "AP Moller Capital", "logo": "/assets/images/partners/ap-moller.avif", "alt_logo": "/assets/images/partners/autotrader.avif", "alt_name": "AutoTrader" },
+      { "name": "AXA", "logo": "/assets/images/partners/axa.avif", "alt_logo": "/assets/images/partners/ben-jerrys.avif", "alt_name": "Ben & Jerry's" },
+      { "name": "Bregal Sphere", "logo": "/assets/images/partners/bregal-sphere.avif", "alt_logo": "/assets/images/partners/british-airways.avif", "alt_name": "British Airways" },
+      { "name": "Delta", "logo": "/assets/images/partners/delta.avif", "alt_logo": "/assets/images/partners/ey.avif", "alt_name": "EY" },
+      { "name": "GenZero", "logo": "/assets/images/partners/genzero.avif", "alt_logo": "/assets/images/partners/gold-standard.avif", "alt_name": "Gold Standard" },
+      { "name": "Howden", "logo": "/assets/images/partners/howden.avif", "alt_logo": "/assets/images/partners/ieta.avif", "alt_name": "IETA" },
+      { "name": "L'Oreal", "logo": "/assets/images/partners/loreal.avif", "alt_logo": "/assets/images/partners/mirova.avif", "alt_name": "Mirova" },
+      { "name": "Natixis", "logo": "/assets/images/partners/natixis.avif", "alt_logo": "/assets/images/partners/octopus.avif", "alt_name": "Octopus" },
+      { "name": "Paris 2024", "logo": "/assets/images/partners/paris.avif", "alt_logo": "/assets/images/partners/space-intelligence.avif", "alt_name": "Space Intelligence" },
+      { "name": "Symbiosis", "logo": "/assets/images/partners/symbiosis.avif", "alt_logo": "/assets/images/partners/vodafone.avif", "alt_name": "Vodafone" }
+    ]
+  },
+  "masked_heading": "Optimise the cost, risk and impact of your entire environmental portfolio",
+  "steps": {
+    "items": [
+      {
+        "lines": ["Source the right", "assets across", "markets, at", "the best price"],
+        "text": "Source the right assets across markets, at the best price",
+        "video": "/assets/videos/home-source.mp4",
+        "label": "Global market map with carbon credit price markers"
+      },
+      {
+        "lines": ["Mitigate risks with", "independent,", "conflict-free", "advice and expert,", "always-on support"],
+        "text": "Mitigate risks with independent, conflict-free advice and expert, always-on support",
+        "video": "/assets/videos/home-people.mp4",
+        "label": "Advisory team collaborating on risk analysis"
+      },
+      {
+        "lines": ["Efficiently manage", "your entire portfolio,", "from first purchase", "to retirement", "and beyond"],
+        "text": "Efficiently manage your entire portfolio, from first purchase to retirement and beyond",
+        "video": "/assets/videos/home-portfolio.mp4",
+        "label": "Portfolio management dashboard"
+      },
+      {
+        "lines": ["Stay ahead of rapidly", "evolving markets", "with the latest", "data and insights"],
+        "text": "Stay ahead of rapidly evolving markets with the latest data and insights",
+        "video": "/assets/videos/home-insights.mp4",
+        "label": "Market intelligence dashboard"
+      }
+    ]
+  },
+  "platform": {
+    "heading": "The Abatable Platform",
+    "paragraph": "The Abatable Platform brings together environmental asset procurement, market intelligence, and portfolio management in a single system. Run competitive RFPs across the global supplier network, track delivery milestones and policy shifts, and manage your entire portfolio from first purchase to retirement – and beyond.",
+    "button": {
+      "label": "Explore our platform",
+      "href": "https://app.abatable.com/intelligence?utm_campaign=sign_in"
+    },
+    "poster": "/assets/images/bg/platform-reel.png",
+    "poster_alt": "Abatable platform reel thumbnail \"Meet the Abatable Platform\"",
+    "video": "/assets/videos/platform-reel.mp4"
+  },
+  "tilt": {
+    "heading": "Why climate leaders trust us",
+    "subtitle": "An ethos grounded in partnership, built around demand. Better for everyone.",
+    "cards": [
+      {
+        "title": "One partner, all your needs",
+        "body": "A single contracting relationship across suppliers in the market. No fragmented negotiations, no parallel discussions inflating prices, just undiscovered supply you won't find through bilateral relationships alone.",
+        "icon": "/assets/icons/cards/icon-users.svg",
+        "theme": "grove"
+      },
+      {
+        "title": "Expert, conflict-free advisory built on data",
+        "body": "Deep market knowledge, proprietary data, and a commercial model without competing interests. Our compensation is separated from what you pay, so we negotiate for you, not our margin.",
+        "icon": "/assets/icons/cards/icon-pie-chart.svg",
+        "theme": "millpond"
+      },
+      {
+        "title": "Full cycle, rigorous risk support",
+        "body": "Environmental asset procurement is a multi-year endeavour with evolving risks. We provide support across strategy, sourcing, due diligence, contracting, and monitoring, including defined replacement mechanisms and always-on portfolio oversight from day one.",
+        "icon": "/assets/icons/cards/icon-target.svg",
+        "theme": "moana"
+      },
+      {
+        "title": "A dedicated partner, accountable for outcomes",
+        "body": "We work alongside you to develop a partnership built on shared accountability, institutional portfolio knowledge, and the kind of candour that only comes with our unbiased, long-term approach.",
+        "icon": "/assets/icons/cards/icon-integrations.svg",
+        "theme": "abyss"
+      }
+    ]
+  },
+  "results": {
+    "intro": "Our clients consistently achieve better pricing, better supply quality, and more confidence in every decision they make.",
+    "stats": [
+      { "value": "1.3bn", "label": "Tonnes of credits sourced for companies" },
+      { "value": "55mn", "label": "Tonnes of credits transacted" },
+      { "value": "200+", "label": "Companies supported" },
+      { "value": "18,000+", "label": "Projects tracked and analysed" },
+      { "value": "20+%", "label": "Average cost savings from working with Abatable" }
+    ]
+  },
+  "reviews": [
+    {
+      "label": "Howden X Abatable",
+      "quote": "'We wanted to approach carbon procurement in a way that went beyond simply addressing emissions and instead reflected our longer-term thinking on climate risk and resilience. Partnering with Abatable enabled us to design and deliver a diversified portfolio that supports credible climate impact today while helping to scale the solutions needed for the future. It’s a strong example of what can be achieved through close collaboration.'",
+      "client": "Tim Rainbow, Environmental Sustainability Manager, Howden",
+      "avatar": "/assets/images/reviews/tim-rainbow.avif",
+      "logo": "/assets/images/reviews/howden-logo.avif",
+      "logo_alt": "Howden",
+      "link": "https://abatable.com/case-studies/partnering-with-howden-to-advance-climate-resilience"
+    },
+    {
+      "label": "Cartesian X Abatable",
+      "quote": "'Abatable has proven to be an invaluable resource, and it has continued to improve over time, not only for investment purposes but also for gaining a comprehensive understanding of the carbon market. Their staff have consistently exceeded expectations by always going the extra mile to deliver additional research that answers our questions.'",
+      "client": "Chris Moon, Principal, Cartesian Capital Group",
+      "avatar": "/assets/images/reviews/chris-moon.avif",
+      "logo": "/assets/images/reviews/cartesian-logo.avif",
+      "logo_alt": "Cartesian Capital Group",
+      "link": null
+    },
+    {
+      "label": "Taking Root X Abatable",
+      "quote": "'Our partnership with Abatable is founded on a shared dedication to creating real-world impacts through high-quality carbon removals. With their support, we have been able to scale our forest restoration projects, allowing more smallholder families to access the carbon market to restore forests and improve their livelihoods.'",
+      "client": "Kahlil Baker PhD, CEO & Co-Founder, Taking Root",
+      "avatar": "/assets/images/reviews/kahlil-baker.avif",
+      "logo": "/assets/images/reviews/taking-root-logo.avif",
+      "logo_alt": "Taking Root",
+      "link": null
+    }
+  ],
+  "resources": {
+    "heading": "Latest insights",
+    "button": { "label": "View all", "href": "https://abatable.com/resources/blog" },
+    "cards": [
+      {
+        "title": "COP31 stalled, but carbon markets kept moving",
+        "category": "Blog",
+        "date": "27.11.2026",
+        "image": "/assets/images/resources/cop31-stalled.webp",
+        "image_alt": "COP31 stalled, but carbon markets kept moving",
+        "href": "https://abatable.com/blog/cop31-stalled-but-carbon-markets-kept-moving"
+      },
+      {
+        "title": "CORSIA a decade in – what’s the picture on the ground?",
+        "category": "Blog",
+        "date": "9.11.2026",
+        "image": "/assets/images/resources/corsia-decade.webp",
+        "image_alt": "CORSIA a decade in – what's the picture on the ground?",
+        "href": "https://abatable.com/blog/corsia-a-decade-in"
+      },
+      {
+        "title": "COP31: What to expect for carbon markets",
+        "category": "Blog",
+        "date": "27.10.2026",
+        "image": "/assets/images/resources/cop31-what-to-expect.webp",
+        "image_alt": "COP31: What to expect for carbon markets",
+        "href": "https://abatable.com/blog/cop31-what-to-expect-for-carbon-markets"
+      },
+      {
+        "title": "Introducing My supply: A faster route from your projects to buyer demand",
+        "category": "Blog",
+        "date": "26.10.2026",
+        "image": "/assets/images/resources/my-supply.webp",
+        "image_alt": "Introducing My supply",
+        "href": "https://abatable.com/blog/my-supply-overview"
+      }
+    ]
+  },
+  "cta": {
+    "heading_lines": ["Start building your", "operating edge today"],
+    "button": { "label": "Talk to the team", "href": "https://abatable.com/contact-us" },
+    "background": "/assets/images/bg/river-dither.avif"
+  }
+}
