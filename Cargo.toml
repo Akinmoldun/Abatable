@@ -2,7 +2,7 @@
 name = "abatable"
 version = "0.1.0"
 edition = "2021"
-description = "Leptos of the Abatable website"
+description = "The Abatable website built with Leptos"
 license = "MIT"
 
 [dependencies]

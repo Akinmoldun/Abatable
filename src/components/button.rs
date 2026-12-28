@@ -2,7 +2,7 @@ use leptos::prelude::*;
 
 use crate::utils::{is_external, local_href};
 
-/// Primary call-to-action link. In-app paths navigate inside the replica;
+/// Primary call-to-action link. In-app paths navigate inside the app;
 /// external destinations open in a new tab.
 #[component]
 pub fn ActionButton(

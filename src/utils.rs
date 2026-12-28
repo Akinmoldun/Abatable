@@ -9,7 +9,7 @@ use web_sys::{ScrollBehavior, ScrollToOptions};
 pub use crate::data::page;
 use crate::data::site;
 
-/// Routes that exist inside this replica. All abatable.com pages and sub-pages
+/// Routes that exist inside this application. All abatable.com pages and sub-pages
 /// are mapped locally so navigation never leaves the app.
 pub const LOCAL_ROUTES: &[&str] = &[
     "",

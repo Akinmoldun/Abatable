@@ -54,7 +54,7 @@ pub fn LoginPage() -> impl IntoView {
                                         <strong>
                                             {if is_signup.get() { "Account request previewed." } else { "Sign-in previewed." }}
                                         </strong>
-                                        " Authentication is disabled in this local replica, so no credentials were sent."
+                                        " Authentication is disabled in this preview environment, so no credentials were sent."
                                     </p>
                                     <div class="login-notice-actions">
                                         <a class="btn-main" href="/platform"><span>"Explore platform"</span></a>
