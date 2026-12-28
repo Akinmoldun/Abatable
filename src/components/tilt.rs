@@ -34,7 +34,7 @@ fn card_transform(index: usize, progress: f64, vw: f64, vh: f64) -> String {
     let y = lerp(start_y, final_y, eased);
 
     format!(
-        "transform: translate(-50%, -50%) translate({:.2}px, {:.2}px) rotate({:.2}deg);",
+        "transform: translate(-50%, -50%) translate3d({:.2}px, {:.2}px, 0) rotate({:.2}deg);",
         x,
         y,
         lerp(start_rot, final_rot, eased)
@@ -53,7 +53,7 @@ pub fn TiltSection() -> impl IntoView {
         let p = progress.get();
         let opacity = 1.0 - smoothstep(0.025, 0.155, p);
         format!(
-            "opacity: {:.3}; transform: translateY(calc(-50% - {:.1}px));",
+            "opacity: {:.3}; transform: translate3d(0, calc(-50% - {:.1}px), 0);",
             opacity,
             p * 55.0
         )

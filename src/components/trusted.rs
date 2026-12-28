@@ -38,17 +38,18 @@ pub fn TrustedSection() -> impl IntoView {
         let screen_top = heading_top - scroll.get();
         ((vh * 0.98 - screen_top) / (vh * 0.48)).clamp(0.0, 1.0)
     });
-    let char_style = move |index: usize| -> String {
-        let fraction = index as f64 / (total_chars.saturating_sub(1).max(1)) as f64;
-        let alpha = 0.2 + 0.8 * ((reveal.get() * 1.14 - fraction * 0.96) / 0.13).clamp(0.0, 1.0);
-        format!("color: rgba(10,10,10,{:.3});", alpha)
-    };
+    let reveal_style = move || format!("--p: {:.3};", reveal.get());
 
     view! {
         <section id="trusted" class="trusted-section">
             <div class="container trusted-contain">
                 <div class="trusted-header">
-                    <h2 id="trusted-heading" class="trusted-heading" aria-label=heading>
+                    <h2
+                        id="trusted-heading"
+                        class="trusted-heading"
+                        aria-label=heading
+                        style=reveal_style
+                    >
                         {heading_words
                             .iter()
                             .map(|word| {
@@ -57,9 +58,13 @@ pub fn TrustedSection() -> impl IntoView {
                                         {word
                                             .iter()
                                             .map(|(index, ch)| {
-                                                let index = *index;
+                                                let fraction = *index as f64
+                                                    / (total_chars.saturating_sub(1).max(1)) as f64;
                                                 view! {
-                                                    <span class="tw-char" style=move || char_style(index)>
+                                                    <span
+                                                        class="tw-char"
+                                                        style=format!("--frac: {:.3};", fraction)
+                                                    >
                                                         {ch.clone()}
                                                     </span>
                                                 }

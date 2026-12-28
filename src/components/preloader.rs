@@ -30,7 +30,7 @@ pub fn Preloader() -> impl IntoView {
         });
         if let Ok(id) = window().set_timeout_with_callback_and_timeout_and_arguments_0(
             cb.as_ref().unchecked_ref(),
-            2900,
+            1150,
         ) {
             TIMEOUTS.with(|map| {
                 map.borrow_mut().insert(id, cb);

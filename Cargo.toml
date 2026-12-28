@@ -30,6 +30,7 @@ web-sys = { version = "0.3", features = [
   "HtmlVideoElement",
   "HtmlInputElement",
   "MediaQueryList",
+  "AddEventListenerOptions",
 ] }
 
 [profile.release]
@@ -37,7 +38,7 @@ opt-level = "z"
 lto = true
 codegen-units = 1
 panic = "abort"
-strip = true
+strip = false
 
 [profile.wasm-release]
 inherits = "release"

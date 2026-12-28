@@ -36,7 +36,6 @@ fn StepVideo(
         }
     });
     let poster = poster_for(&src);
-    let preload = if active.is_some() { "metadata" } else { "none" };
     view! {
         <video
             node_ref=video_ref
@@ -44,7 +43,7 @@ fn StepVideo(
             muted=true
             loop=true
             playsinline=true
-            preload=preload
+            preload="none"
             poster=poster
             aria-label=label
         ></video>
@@ -61,9 +60,6 @@ pub fn StepsSection() -> impl IntoView {
 
     let progress = Memo::new(move |_| pinned_progress("steps", scroll.get(), viewport.get().1));
     let active = Memo::new(move |_| ((progress.get() * count as f64).floor() as usize).min(count - 1));
-    let local_progress = move |index: usize| -> f64 {
-        (progress.get() * count as f64 - index as f64).clamp(0.0, 1.0)
-    };
     // The first heading is already visible while the section scrolls into view.
     let entry = Memo::new(move |_| {
         let (top, _) = doc_metrics("steps");
@@ -71,7 +67,7 @@ pub fn StepsSection() -> impl IntoView {
         ((scroll.get() + vh - top) / (vh * 0.8)).clamp(0.0, 1.0)
     });
 
-    // Per-character reveal, like the original step headings.
+    // Per-character reveal driven by CSS custom properties (1 style write per step).
     let char_totals: Vec<usize> = steps
         .iter()
         .map(|step| step.lines.iter().map(|line| line.chars().count()).sum())
@@ -105,6 +101,16 @@ pub fn StepsSection() -> impl IntoView {
                                         .copied()
                                         .unwrap_or(1)
                                         .max(1);
+                                    let step_p = Memo::new(move |_| {
+                                        if step_index == 0 {
+                                            entry.get() * 1.15
+                                        } else {
+                                            (progress.get() * count as f64 - step_index as f64)
+                                                .clamp(0.0, 1.0)
+                                                * 1.6
+                                        }
+                                    });
+                                    let spread = if step_index == 0 { 0.95 } else { 1.10 };
                                     view! {
                                         <div
                                             class=move || {
@@ -113,6 +119,7 @@ pub fn StepsSection() -> impl IntoView {
                                                     if active.get() == step_index { "is-active" } else { "" }
                                                 )
                                             }
+                                            style=move || format!("--p: {:.3}; --sf: {:.2};", step_p.get(), spread)
                                         >
                                             <h2 class="step-heading">
                                                 {step
@@ -141,15 +148,7 @@ pub fn StepsSection() -> impl IntoView {
                                                                         view! {
                                                                             <span
                                                                                 class="step-char"
-                                                                                style=move || {
-                                                                                    let on = if step_index == 0 {
-                                                                                        (entry.get() * 1.15 - frac * 0.95) / 0.12
-                                                                                    } else {
-                                                                                        (local_progress(step_index) * 1.6 - frac * 1.1) / 0.12
-                                                                                    }
-                                                                                    .clamp(0.0, 1.0);
-                                                                                    format!("opacity: {:.3};", on)
-                                                                                }
+                                                                                style=format!("--frac: {:.3};", frac)
                                                                             >
                                                                                 {text}
                                                                             </span>
@@ -206,16 +205,30 @@ pub fn StepsSection() -> impl IntoView {
                 <div class="container">
                     {steps
                         .iter()
-                        .map(|step| {
-                            let is_mobile_view = Memo::new(move |_| viewport.get().0 <= 991.0);
+                        .enumerate()
+                        .map(|(step_index, step)| {
+                            let step_id = format!("step-mobile-{step_index}");
+                            let metric_id = step_id.clone();
+                            let is_visible = Memo::new(move |_| {
+                                let (vw, vh) = viewport.get();
+                                if vw > 991.0 {
+                                    return false;
+                                }
+                                let (top, height) = doc_metrics(&metric_id);
+                                if height <= 0.0 {
+                                    return false;
+                                }
+                                let sy = scroll.get();
+                                top < sy + vh && top + height > sy
+                            });
                             view! {
-                                <article class="step-mobile">
+                                <article id=step_id class="step-mobile">
                                     <h2 class="step-mobile-heading">{step.text.clone()}</h2>
                                     <div class="step-mobile-media">
                                         <StepVideo
                                             src=step.video.clone()
                                             label=step.label.clone()
-                                            active=is_mobile_view
+                                            active=is_visible
                                         />
                                     </div>
                                 </article>

@@ -137,61 +137,9 @@ pub fn current_url() -> String {
     }
 }
 
-pub fn navigate_to(href: &str, current: &RwSignal<String>) {
-    let target = local_href(href);
-    if target.starts_with('#') {
-        return;
-    }
-    if !(target.starts_with('/') && !target.starts_with("//")) {
-        let _ = window().location().set_href(&target);
-        return;
-    }
-    if let Ok(history) = window().history() {
-        let _ = history.push_state_with_url(&JsValue::NULL, "", Some(&target));
-    }
-    set_path(current, current_url());
-    window().scroll_to_with_x_and_y(0.0, 0.0);
-}
-
-pub fn use_read(current: &RwSignal<String>) -> String {
-    use leptos::prelude::Read as ReadTrait;
-    current
-        .try_read()
-        .map(|guard| guard.to_string())
-        .unwrap_or_default()
-}
-
 pub fn set_path(current: &RwSignal<String>, value: String) {
     use leptos::prelude::Set;
     current.set(value);
-}
-
-/// Splits the current path into a route and a suffix (`?query`, `#hash`).
-pub fn route_parts() -> (String, String) {
-    let raw = current_url();
-    let (path, suffix) = split_suffix(&raw);
-    (path.to_string(), suffix.to_string())
-}
-
-/// The current `#hash`, without the leading `#`.
-pub fn hash_value() -> String {
-    window()
-        .location()
-        .hash()
-        .ok()
-        .and_then(|h| h.strip_prefix('#').map(|s| s.to_string()))
-        .unwrap_or_default()
-}
-
-/// Rewrites the address bar without reloading the page.
-pub fn replace_state(url: &str) {
-    if let Ok(history) = window().history() {
-        let _ = history.replace_state_with_url(&JsValue::NULL, "", Some(url));
-    }
-}
-
-pub fn navigate(url: &str) {
-    let _ = window().location().set_href(url);
 }
 
 thread_local! {
@@ -236,18 +184,32 @@ pub fn query_param(name: &str) -> String {
 }
 
 /// Title for the browser tab for the given URL.
+/// Avoids deserializing `pages.json` / `articles.json` on routes that don't need them.
 pub fn current_path_for_title(url: &str) -> String {
     let path = url.split(['?', '#']).next().unwrap_or(url);
     let current = path.trim_end_matches('/');
     let current = if current.is_empty() { "/" } else { current };
+    if current == "/" {
+        return site().title.clone();
+    }
     if current == "/login" {
         return "Sign in | Abatable".to_string();
     }
+    if current == "/search" {
+        return "Search | Abatable".to_string();
+    }
+    if current.starts_with("/blog/")
+        || current.starts_with("/reports/")
+        || current.starts_with("/case-studies/")
+        || current.starts_with("/webinars-events/")
+    {
+        if let Some(art) = crate::data::article(current) {
+            return format!("{} | Abatable", art.title);
+        }
+        return site().title.clone();
+    }
     if let Some(page) = page(current) {
         return page.title.clone();
-    }
-    if let Some(art) = crate::data::article(current) {
-        return format!("{} | Abatable", art.title);
     }
     site().title.clone()
 }
@@ -339,21 +301,53 @@ pub fn is_mobile() -> bool {
     viewport_width() <= 991.0
 }
 
-/// Returns the document top and height of the element with the given id.
+thread_local! {
+    static METRICS_CACHE: RefCell<HashMap<String, (f64, f64)>> = RefCell::new(HashMap::new());
+    static LAYOUT_GEN: leptos::prelude::ArcRwSignal<u32> = leptos::prelude::ArcRwSignal::new(0);
+}
+
+/// Clears cached element positions and notifies scroll memos to re-read once.
+pub fn invalidate_layout_cache() {
+    METRICS_CACHE.with(|cache| cache.borrow_mut().clear());
+    LAYOUT_GEN.with(|gen| {
+        use leptos::prelude::Update;
+        gen.update(|v| *v = v.wrapping_add(1));
+    });
+}
+
+/// Returns the cached document top and height of the element with the given id.
+/// Invalidated on resize, route change, and window load so scroll frames never
+/// force synchronous layout recalculation.
 pub fn doc_metrics(id: &str) -> (f64, f64) {
-    let selector = format!("#{id}");
-    if let Ok(Some(el)) = document().query_selector(&selector) {
+    LAYOUT_GEN.with(|gen| {
+        let _ = gen.get();
+    });
+    if let Some(cached) = METRICS_CACHE.with(|cache| cache.borrow().get(id).copied()) {
+        if cached.1 > 0.0 {
+            return cached;
+        }
+    }
+    let metrics = if let Some(el) = document().get_element_by_id(id) {
         let rect = el.get_bounding_client_rect();
         let top = rect.top() + window().scroll_y().unwrap_or(0.0);
         (top, rect.height())
     } else {
         (0.0, 0.0)
+    };
+    if metrics.1 > 0.0 {
+        METRICS_CACHE.with(|cache| {
+            cache.borrow_mut().insert(id.to_string(), metrics);
+        });
     }
+    metrics
 }
 
 /// Clamped 0..1 scroll progress through a pinned section.
 pub fn pinned_progress(id: &str, scroll_y: f64, vh: f64) -> f64 {
     let (top, height) = doc_metrics(id);
+    if height <= 0.0 {
+        return 0.0;
+    }
     let span = (height - vh).max(1.0);
     ((scroll_y - top) / span).clamp(0.0, 1.0)
 }
@@ -390,6 +384,18 @@ pub fn scroll_to_y(y: f64) {
 pub fn on_window_event(event: &'static str, mut callback: impl FnMut() + 'static) {
     let closure = Closure::<dyn FnMut()>::new(move || callback());
     let _ = window().add_event_listener_with_callback(event, closure.as_ref().unchecked_ref());
+    closure.forget();
+}
+
+pub fn on_window_event_passive(event: &'static str, mut callback: impl FnMut() + 'static) {
+    let closure = Closure::<dyn FnMut()>::new(move || callback());
+    let opts = web_sys::AddEventListenerOptions::new();
+    opts.set_passive(true);
+    let _ = window().add_event_listener_with_callback_and_add_event_listener_options(
+        event,
+        closure.as_ref().unchecked_ref(),
+        &opts,
+    );
     closure.forget();
 }
 

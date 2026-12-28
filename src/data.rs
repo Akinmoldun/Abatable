@@ -374,6 +374,7 @@ pub struct Block {
     #[serde(default)]
     pub caption: String,
     #[serde(default)]
+    #[allow(dead_code)]
     pub heading_level: String,
     #[serde(default)]
     pub paragraph: String,
@@ -410,6 +411,7 @@ pub struct Block {
     #[serde(default)]
     pub form: bool,
     #[serde(default)]
+    #[allow(dead_code)]
     pub button_only: bool,
     #[serde(default)]
     pub search: bool,
@@ -428,8 +430,10 @@ pub struct Block {
     #[serde(default)]
     pub rows: Vec<Row>,
     #[serde(default)]
+    #[allow(dead_code)]
     pub contact_form: bool,
     #[serde(default)]
+    #[allow(dead_code)]
     pub tab_heading: String,
     #[serde(default)]
     pub card_image: String,
@@ -450,22 +454,6 @@ pub fn pages() -> &'static HashMap<String, PageData> {
     static PAGES: OnceLock<HashMap<String, PageData>> = OnceLock::new();
     PAGES.get_or_init(|| {
         serde_json::from_str(include_str!("data/pages.json")).expect("src/data/pages.json is valid")
-    })
-}
-
-pub fn doc_title() -> &'static str {
-    static TITLE: OnceLock<String> = OnceLock::new();
-    TITLE.get_or_init(|| {
-        let mut title = "Abatable".to_string();
-        let current = crate::utils::current_path();
-        if !current.starts_with("/search") {
-            if let Some(page) = page(&current) {
-                title = page.title.clone();
-            } else {
-                title = site().title.clone();
-            }
-        }
-        title
     })
 }
 

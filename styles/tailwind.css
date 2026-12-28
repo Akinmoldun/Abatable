@@ -674,7 +674,7 @@
   }
 
   .hero-side-word {
-    transition: opacity 0.16s linear;
+    opacity: clamp(0, calc((var(--hp, 0) - var(--wt, 0.9)) / 0.15), 1);
   }
 
   .hero-bottom {
@@ -747,7 +747,8 @@
 
   .tw-char {
     display: inline-block;
-    transition: color 0.15s linear;
+    color: rgb(10, 10, 10);
+    opacity: clamp(0.2, calc(0.2 + 0.8 * ((var(--p, 0) * 1.14 - var(--frac, 0) * 0.96) / 0.13)), 1);
   }
 
   .trusted-grid-wrap {
@@ -1002,6 +1003,10 @@
   .step-line {
     display: block;
     white-space: nowrap;
+  }
+
+  .step-char {
+    opacity: clamp(0, calc((var(--p, 0) - var(--frac, 0) * var(--sf, 0.95)) / 0.12), 1);
   }
 
   .step-word {
@@ -3859,15 +3864,17 @@
   color: #fff;
   overflow: hidden;
   pointer-events: auto;
-  animation: preloader-exit 0.9s cubic-bezier(0.76, 0, 0.24, 1) 1.85s forwards;
+  will-change: opacity, transform;
+  animation: preloader-exit 0.45s cubic-bezier(0.76, 0, 0.24, 1) 0.65s forwards;
 }
 .preloader-bg {
   position: absolute;
   inset: 0;
   overflow: hidden;
-  clip-path: polygon(0% 100%, 100% 100%, 100% 100%, 0% 100%);
-  transform: scale(1.08);
-  animation: preloader-bg-in 1.05s cubic-bezier(0.16, 1, 0.3, 1) 0s forwards;
+  opacity: 0;
+  transform: scale(1.04);
+  will-change: opacity, transform;
+  animation: preloader-bg-in 0.45s cubic-bezier(0.16, 1, 0.3, 1) 0s forwards;
 }
 .preloader-bg-img {
   position: absolute;
@@ -3875,8 +3882,9 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transform: scale(1.12);
-  animation: preloader-img-settle 2.4s linear 0s forwards;
+  transform: scale(1.05);
+  will-change: transform;
+  animation: preloader-img-settle 0.9s ease-out 0s forwards;
 }
 .preloader-inner {
   position: relative;
@@ -3890,45 +3898,48 @@
 .preloader-logo {
   width: clamp(148px, 16vw, 210px);
   color: #fff;
-  clip-path: polygon(0% 0%, 100% 0%, 100% 0%, 0% 0%);
-  transform: scale(1.08);
+  opacity: 0;
+  transform: translate3d(0, 12px, 0) scale(1.03);
+  will-change: opacity, transform;
   animation:
-    preloader-logo-in 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.32s forwards,
-    preloader-logo-out 0.85s cubic-bezier(0.76, 0, 0.24, 1) 1.85s forwards;
+    preloader-logo-in 0.38s cubic-bezier(0.16, 1, 0.3, 1) 0.1s forwards,
+    preloader-logo-out 0.35s cubic-bezier(0.76, 0, 0.24, 1) 0.65s forwards;
 }
 @keyframes preloader-bg-in {
   to {
-    clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
-    transform: scale(1);
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
   }
 }
 @keyframes preloader-img-settle {
   to {
-    transform: scale(1);
+    transform: translate3d(0, 0, 0) scale(1);
   }
 }
 @keyframes preloader-logo-in {
   to {
-    clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
-    transform: scale(1);
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
   }
 }
 @keyframes preloader-logo-out {
   from {
-    clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
-    transform: scale(1);
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
   }
   to {
-    clip-path: polygon(0% 100%, 100% 100%, 100% 100%, 0% 100%);
-    transform: scale(1.08);
+    opacity: 0;
+    transform: translate3d(0, -10px, 0) scale(1.03);
   }
 }
 @keyframes preloader-exit {
   from {
-    clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
   }
   to {
-    clip-path: polygon(0% 0%, 100% 0%, 100% 0%, 0% 0%);
+    opacity: 0;
+    transform: translate3d(0, -24px, 0);
     visibility: hidden;
     pointer-events: none;
   }

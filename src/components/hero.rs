@@ -5,9 +5,8 @@ use crate::utils::{doc_metrics, pinned_progress, scroll_to_y, smoothstep};
 
 const WORD_THRESHOLDS: [f64; 10] = [-1.0, -1.0, 0.125, 0.22, 0.32, 0.42, 0.52, 0.62, 0.72, 0.85];
 
-fn word_opacity(progress: f64, index: usize) -> f64 {
-    let threshold = WORD_THRESHOLDS.get(index).copied().unwrap_or(0.9);
-    ((progress - threshold) / 0.15).clamp(0.0, 1.0)
+fn word_threshold(index: usize) -> f64 {
+    WORD_THRESHOLDS.get(index).copied().unwrap_or(0.9)
 }
 
 #[component]
@@ -21,13 +20,27 @@ pub fn HeroSection() -> impl IntoView {
 
     let layer2_style = move || {
         let reveal = smoothstep(0.0, 0.38, progress.get());
-        format!("clip-path: circle({:.2}% at 22% 68%);", reveal * 150.0)
+        if reveal >= 0.999 {
+            "clip-path: none;".to_string()
+        } else {
+            format!("clip-path: circle({:.2}% at 22% 68%);", reveal * 150.0)
+        }
     };
     let layer3_style = move || {
         let reveal = smoothstep(0.10, 0.82, progress.get());
-        format!("clip-path: circle({:.2}% at 28% 30%);", reveal * 140.0)
+        if reveal >= 0.999 {
+            "clip-path: none;".to_string()
+        } else {
+            format!("clip-path: circle({:.2}% at 28% 30%);", reveal * 140.0)
+        }
     };
-    let map_style = move || format!("transform: scale({:.4});", 1.02 + 0.035 * progress.get());
+    let map_style = move || {
+        format!(
+            "transform: translate3d(0, 0, 0) scale({:.4});",
+            1.02 + 0.035 * progress.get()
+        )
+    };
+    let side_text_style = move || format!("--hp: {:.3};", progress.get());
 
     view! {
         <section id="hero" class="hero-section">
@@ -100,7 +113,7 @@ pub fn HeroSection() -> impl IntoView {
                                     .collect_view()}
                             </ul>
 
-                            <div class="hero-side-text">
+                            <div class="hero-side-text" style=side_text_style>
                                 {hero
                                     .side_lines
                                     .iter()
@@ -116,14 +129,12 @@ pub fn HeroSection() -> impl IntoView {
                                                     .split_whitespace()
                                                     .enumerate()
                                                     .map(|(word_index, word)| {
-                                                        let idx = offset + word_index;
+                                                        let wt = word_threshold(offset + word_index);
                                                         let text = format!("{} ", word);
                                                         view! {
                                                             <span
                                                                 class="hero-side-word"
-                                                                style=move || {
-                                                                    format!("opacity: {:.3};", word_opacity(progress.get(), idx))
-                                                                }
+                                                                style=format!("--wt: {:.3};", wt)
                                                             >
                                                                 {text}
                                                             </span>

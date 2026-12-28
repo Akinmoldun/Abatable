@@ -18,12 +18,19 @@ pub fn MaskedBanner() -> impl IntoView {
         None => (text.clone(), String::new()),
     };
 
-    let reveal_style = move || {
+    let reveal = Memo::new(move |_| {
         let vh = viewport.get().1;
         let top = doc_metrics("masked-heading").0;
         let screen_top = top - scroll.get();
-        let reveal = ((vh * 0.62 - screen_top) / (vh * 0.45)).clamp(0.0, 1.0);
-        format!("clip-path: inset(0 {:.2}% 0 0);", (1.0 - reveal) * 100.0)
+        ((vh * 0.62 - screen_top) / (vh * 0.45)).clamp(0.0, 1.0)
+    });
+    let reveal_style = move || {
+        let r = reveal.get();
+        if r >= 0.999 {
+            "clip-path: none;".to_string()
+        } else {
+            format!("clip-path: inset(0 {:.2}% 0 0);", (1.0 - r) * 100.0)
+        }
     };
 
     view! {

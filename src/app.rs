@@ -38,7 +38,8 @@ use crate::pages::{
     voluntary::VoluntaryPage,
 };
 use crate::utils::{
-    install_router, on_window_event, viewport_height, viewport_width, window, Current,
+    install_router, invalidate_layout_cache, on_window_event_passive, viewport_height,
+    viewport_width, window, Current,
 };
 
 #[component]
@@ -46,22 +47,28 @@ pub fn App() -> impl IntoView {
     let scroll = RwSignal::new(window().scroll_y().unwrap_or(0.0).max(0.0));
     let viewport = RwSignal::new((viewport_width(), viewport_height()));
     let frame_scheduled = Rc::new(Cell::new(false));
+    let raf_cb = {
+        let flag = frame_scheduled.clone();
+        let cb = Closure::<dyn FnMut()>::new(move || {
+            flag.set(false);
+            let y = window().scroll_y().unwrap_or(0.0).max(0.0);
+            if (y - scroll.get_untracked()).abs() > 0.5 {
+                scroll.set(y);
+            }
+        });
+        let func: js_sys::Function = cb.as_ref().unchecked_ref::<js_sys::Function>().clone();
+        cb.forget();
+        func
+    };
     let schedule_scroll = {
         let frame_scheduled = frame_scheduled.clone();
+        let raf_cb = raf_cb.clone();
         move || {
             if frame_scheduled.get() {
                 return;
             }
             frame_scheduled.set(true);
-            let flag = frame_scheduled.clone();
-            let cb = Closure::once_into_js(move || {
-                flag.set(false);
-                let y = window().scroll_y().unwrap_or(0.0).max(0.0);
-                if (y - scroll.get_untracked()).abs() > 0.01 {
-                    scroll.set(y);
-                }
-            });
-            let _ = window().request_animation_frame(cb.unchecked_ref::<js_sys::Function>());
+            let _ = window().request_animation_frame(&raf_cb);
         }
     };
     let on_resize = {
@@ -71,12 +78,19 @@ pub fn App() -> impl IntoView {
             if viewport.get_untracked() != size {
                 viewport.set(size);
             }
+            invalidate_layout_cache();
             schedule_scroll();
         }
     };
-    on_window_event("scroll", schedule_scroll);
-    on_window_event("resize", on_resize);
+    on_window_event_passive("scroll", schedule_scroll);
+    on_window_event_passive("resize", on_resize);
+    on_window_event_passive("load", move || invalidate_layout_cache());
     let current = Current();
+    Effect::new(move |_| {
+        let _ = current.get();
+        invalidate_layout_cache();
+        scroll.set(window().scroll_y().unwrap_or(0.0).max(0.0));
+    });
     provide_context(scroll);
     provide_context(viewport);
     provide_context(current);
